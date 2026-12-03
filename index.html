@@ -185,8 +185,69 @@
     .scaffold-box ul { padding-left: 1.2rem; color: #78350F; }
     .scaffold-box li { margin-bottom: 0.5rem; }
 
+    /* Replay */
+    .replay-box { margin-top: 1rem; background: #F8FAFC; border: 2px solid #EEF2FF; border-radius: 18px; padding: 0.9rem 1rem; }
+    .replay-head { display: flex; flex-direction: column; gap: 2px; margin-bottom: 0.4rem; }
+    .replay-head strong { color: #312E81; font-size: 0.95rem; }
+    #replayVideo { width: 100%; border-radius: 14px; background: #0F172A; margin-top: 0.4rem; max-height: 320px; }
+    .take-list { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.6rem; }
+    .take { display: inline-flex; align-items: center; gap: 0.35rem; background: white; border: 2px solid #E0E7FF;
+      border-radius: 999px; padding: 0.3rem 0.4rem 0.3rem 0.8rem; font-size: 0.8rem; font-weight: 700; color: #3730A3; cursor: pointer; }
+    .take.active { border-color: #6366F1; background: #EEF2FF; }
+    .take a { text-decoration: none; background: #E0E7FF; border-radius: 999px; padding: 0.15rem 0.5rem; font-size: 0.75rem; color: #3730A3; }
+
+    /* Speaking Guide */
+    .guide-actions { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin-bottom: 1rem; }
+    .guide-actions .btn { flex: 0 0 auto; padding: 0.8rem 1.4rem; }
+    .guide-note { font-size: 0.78rem; color: var(--muted); }
+    .stale-banner {
+      display: none; background: #FEF3C7; color: #92400E; border-radius: 12px;
+      padding: 0.55rem 0.9rem; font-size: 0.84rem; font-weight: 700; margin-bottom: 0.9rem;
+    }
+    .preview-box {
+      background: white; border: 2px solid #E0E7FF; border-radius: 16px; padding: 1rem 1.1rem;
+      line-height: 2; font-size: 0.95rem; margin-bottom: 1rem; white-space: pre-wrap;
+    }
+    .preview-box .empty { color: var(--muted); font-size: 0.86rem; }
+    mark.g-err { background: #FEE2E2; border-bottom: 3px solid #EF4444; border-radius: 4px; padding: 0 2px; cursor: pointer; }
+    mark.s-tip { background: #FEF9C3; border-bottom: 3px dotted #F59E0B; border-radius: 4px; padding: 0 2px; cursor: pointer; }
+    .legend { display: flex; gap: 1rem; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.6rem; flex-wrap: wrap; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend i { width: 18px; height: 12px; border-radius: 3px; display: inline-block; }
+    .guide-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.2rem; }
+    .guide-col h4 { font-size: 0.95rem; margin-bottom: 0.7rem; }
+    .guide-col .sub { font-size: 0.78rem; color: var(--muted); font-weight: 500; display: block; margin-top: 2px; }
+    .issue {
+      background: #F8FAFC; border: 2px solid #EEF2FF; border-radius: 14px; padding: 0.75rem 0.85rem;
+      margin-bottom: 0.65rem; font-size: 0.85rem; cursor: pointer; transition: 0.15s;
+    }
+    .issue:hover { border-color: #A5B4FC; transform: translateY(-1px); }
+    .issue.grammar { border-left: 5px solid #EF4444; }
+    .issue.style { border-left: 5px solid #F59E0B; }
+    .issue .tag { display: inline-block; font-size: 0.72rem; font-weight: 800; padding: 0.15rem 0.55rem; border-radius: 999px; margin-bottom: 0.35rem; }
+    .issue.grammar .tag { background: #FEE2E2; color: #991B1B; }
+    .issue.style .tag { background: #FEF3C7; color: #92400E; }
+    .issue .quote { font-weight: 700; color: #312E81; }
+    .issue .msg { color: #475569; margin-top: 0.25rem; }
+    .issue .sugs { margin-top: 0.4rem; display: flex; gap: 0.35rem; flex-wrap: wrap; }
+    .chip { font-size: 0.8rem; font-weight: 700; background: #E0E7FF; color: #3730A3; padding: 0.2rem 0.6rem; border-radius: 999px; }
+    .hint-btn {
+      margin-top: 0.45rem; border: none; background: #EEF2FF; color: #4338CA; font-weight: 700;
+      font-size: 0.78rem; padding: 0.3rem 0.7rem; border-radius: 999px; cursor: pointer;
+    }
+    .move { border-radius: 14px; padding: 0.7rem 0.85rem; margin-bottom: 0.6rem; font-size: 0.85rem; }
+    .move.found { background: #ECFDF5; border: 2px solid #A7F3D0; }
+    .move.missing { background: #FFFBEB; border: 2px solid #FDE68A; }
+    .move strong { display: block; margin-bottom: 0.2rem; }
+    .move .ex { color: #475569; }
+    .ok-box { background: #ECFDF5; color: #065F46; border-radius: 14px; padding: 0.8rem; font-size: 0.86rem; font-weight: 600; }
+    .err-box { background: #FEF2F2; color: #991B1B; border-radius: 14px; padding: 0.8rem; font-size: 0.86rem; }
+
     @media (max-width: 900px) {
-      .container, .feedback-grid, .hud-bottom { grid-template-columns: 1fr; }
+      .container, .feedback-grid, .hud-bottom, .guide-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .guide-actions, .hint-btn { display: none; }
     }
   </style>
 </head>
@@ -316,6 +377,54 @@
       <button class="btn btn-primary" id="recordBtn" onclick="toggleRecording()">🎙️ 스피킹 시작!</button>
       <button class="btn btn-print" onclick="window.print()">🖨️ 보고서 출력</button>
     </div>
+
+    <!-- 내 발표 다시 보기 -->
+    <div class="replay-box" id="replayBox">
+      <div class="replay-head">
+        <strong>🎬 내 발표 다시 보기</strong>
+        <span class="guide-note">녹화 영상은 이 기기 브라우저 안에만 있고 어디에도 업로드되지 않아요. 새로고침하면 사라지니 필요하면 저장하세요.</span>
+      </div>
+      <div id="replayEmpty" class="guide-note" style="padding:0.6rem 0;">‘스피킹 시작!’을 누르면 자동으로 녹화되고, 종료하면 여기서 다시 볼 수 있어요.</div>
+      <video id="replayVideo" controls playsinline style="display:none;"></video>
+      <div class="take-list" id="takeList"></div>
+    </div>
+  </section>
+
+  <!-- 1-2. 스크립트 점검 & Speaking Guide -->
+  <section class="card full-width" id="guideSection">
+    <div class="card-title">
+      🧭 스크립트 점검 &amp; Speaking Guide
+      <span class="badge">Step 1-2 · 말하기 전에 고치기</span>
+    </div>
+
+    <div class="guide-actions">
+      <button class="btn btn-primary" id="checkBtn" onclick="runScriptCheck()">🔍 내 스크립트 점검하기</button>
+      <span class="guide-note">어법 검사는 외부 문법 검사 서비스(LanguageTool)로 스크립트를 보내요. 이름 등 개인정보는 넣지 마세요.</span>
+    </div>
+
+    <div class="stale-banner" id="staleBanner">✏️ 스크립트가 바뀌었어요! 고친 내용을 확인하려면 다시 점검하기를 눌러 주세요.</div>
+
+    <div class="legend">
+      <span><i style="background:#FEE2E2; border-bottom:3px solid #EF4444;"></i> 어법 오류 (직접 고쳐 보세요)</span>
+      <span><i style="background:#FEF9C3; border-bottom:3px dotted #F59E0B;"></i> 말하기에 더 어울리는 표현 추천</span>
+      <span>👉 표시된 부분이나 카드를 누르면 스크립트 입력칸에서 해당 위치가 선택돼요.</span>
+    </div>
+    <div class="preview-box" id="previewBox"><span class="empty">‘내 스크립트 점검하기’를 누르면 여기에 표시가 나타나요.</span></div>
+
+    <div class="guide-grid">
+      <div class="guide-col">
+        <h4 style="color:#B91C1C;">📐 어법 체크 <span class="sub">어디가 틀렸는지만 알려줄게요. 고치는 건 내 몫!</span></h4>
+        <div id="grammarList"><div class="guide-note">아직 점검 전이에요.</div></div>
+      </div>
+      <div class="guide-col">
+        <h4 style="color:#B45309;">🗣️ Written → Spoken <span class="sub">글말 표현을 말로 할 때 자연스러운 표현으로</span></h4>
+        <div id="styleList"><div class="guide-note">아직 점검 전이에요.</div></div>
+      </div>
+      <div class="guide-col">
+        <h4 style="color:#047857;">🎭 장르별 말하기 구성 <span class="sub" id="genreLabel">선택한 장르에 필요한 말하기 단계</span></h4>
+        <div id="genreList"><div class="guide-note">아직 점검 전이에요.</div></div>
+      </div>
+    </div>
   </section>
 
   <!-- 3. AI 피드백 리포트 & n회차 누적 그래프 -->
@@ -439,9 +548,73 @@
     }
   }
 
+  let mediaStream = null, mediaRecorder = null, recChunks = [], takes = [];
+
+  function pickMimeType() {
+    const types = ['video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'];
+    if (!window.MediaRecorder) return null;
+    return types.find(t => MediaRecorder.isTypeSupported(t)) || '';
+  }
+
+  function startRecorder() {
+    const mime = pickMimeType();
+    if (!mediaStream || mime === null) return;
+    recChunks = [];
+    try {
+      mediaRecorder = mime ? new MediaRecorder(mediaStream, { mimeType: mime }) : new MediaRecorder(mediaStream);
+    } catch (e) { mediaRecorder = null; return; }
+    mediaRecorder.ondataavailable = e => { if (e.data && e.data.size) recChunks.push(e.data); };
+    mediaRecorder.onstop = () => {
+      const type = mediaRecorder.mimeType || 'video/webm';
+      const blob = new Blob(recChunks, { type });
+      addTake(blob, type);
+    };
+    mediaRecorder.start(1000);
+  }
+
+  function stopRecorder() {
+    if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+  }
+
+  function addTake(blob, type) {
+    const ext = type.includes('mp4') ? 'mp4' : 'webm';
+    const n = takes.length + 1;
+    takes.push({ n, url: URL.createObjectURL(blob), ext, sec: seconds });
+    // 브라우저 메모리를 아끼려고 최근 5개만 보관
+    while (takes.length > 5) URL.revokeObjectURL(takes.shift().url);
+    renderTakes();
+    playTake(takes[takes.length - 1].n);
+  }
+
+  function playTake(n) {
+    const t = takes.find(x => x.n === n);
+    if (!t) return;
+    const v = document.getElementById('replayVideo');
+    v.src = t.url;
+    // 크롬 녹화(webm)는 길이가 Infinity로 나와 재생바가 안 움직이는 문제 보정
+    v.onloadedmetadata = () => {
+      if (v.duration === Infinity) {
+        v.currentTime = 1e101;
+        v.ontimeupdate = () => { v.ontimeupdate = null; v.currentTime = 0; };
+      }
+    };
+    v.style.display = 'block';
+    document.getElementById('replayEmpty').style.display = 'none';
+    document.querySelectorAll('.take').forEach(el => el.classList.toggle('active', Number(el.dataset.n) === n));
+  }
+
+  function renderTakes() {
+    document.getElementById('takeList').innerHTML = takes.map(t =>
+      `<span class="take" data-n="${t.n}" onclick="playTake(${t.n})">▶ ${t.n}번째 녹화 (${t.sec}초)
+        <a href="${t.url}" download="speaking_take${t.n}.${t.ext}" onclick="event.stopPropagation()">💾 저장</a></span>`
+    ).join('');
+  }
+
   async function initCamera() {
+    if (mediaStream) return true;
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+      mediaStream = stream;
       document.getElementById('webcam').srcObject = stream;
 
       const audioCtx = new AudioContext();
@@ -464,17 +637,24 @@
         requestAnimationFrame(updateVolume);
       }
       updateVolume();
+      return true;
     } catch (err) {
       alert('카메라와 마이크 권한을 허용해 주세요! 😊');
+      return false;
     }
   }
 
-  function toggleRecording() {
+  async function toggleRecording() {
     const btn = document.getElementById('recordBtn');
     const gazeEl = document.getElementById('gazeHud');
 
     if (!isRecording) {
+      if (!mediaStream) {
+        const ok = await initCamera();
+        if (!ok) return;
+      }
       isRecording = true;
+      startRecorder();
       seconds = 0;
       btn.className = 'btn btn-danger';
       btn.textContent = '⏹️ 스피킹 종료 & 분석하기';
@@ -494,6 +674,7 @@
       }, 3000);
     } else {
       isRecording = false;
+      stopRecorder();
       clearInterval(timerInterval);
       clearInterval(gazeInterval);
       btn.className = 'btn btn-primary';
@@ -538,6 +719,299 @@
       }
     });
   }
+
+  /* =========================================================
+     🧭 Speaking Guide: 어법 체크 + Written→Spoken + 장르별 구성
+     ========================================================= */
+
+  // ⚙️ 교사 설정
+  const GUIDE_CONFIG = {
+    showAnswerButton: true,          // false로 바꾸면 '고칠 힌트 보기'(정답 후보) 버튼이 사라져요
+    languageToolUrl: 'https://api.languagetool.org/v2/check',
+    language: 'en-US',
+    ignoreWords: ['Sangin', 'Daegu', 'Gyeongbuk', 'Chuseok', 'kimchi', 'tteokbokki'] // 철자 오류로 잡지 않을 고유명사
+  };
+
+  // 글말(Written) → 말(Spoken) 표현 추천 규칙
+  const SPOKEN_RULES = [
+    { re: /\b(Furthermore|Moreover|In addition|Additionally)\b/gi, tip: '글에서 주로 쓰는 연결어예요. 말할 때는 더 가볍게 이어 보세요.', sugs: ['Also,', 'On top of that,', 'Plus,'] },
+    { re: /\b(Therefore|Thus|Hence|Consequently)\b/gi, tip: '격식 있는 결론 연결어예요. 말에서는 더 짧고 쉬운 표현이 자연스러워요.', sugs: ['So,', "That's why", 'Because of this,'] },
+    { re: /\b(Nevertheless|Nonetheless)\b/gi, tip: '글말 느낌이 강해요.', sugs: ['But still,', 'Even so,'] },
+    { re: /\b(In conclusion|To conclude|In summary)\b/gi, tip: '발표를 마무리할 때는 청중에게 말을 거는 느낌으로 바꿔 보세요.', sugs: ['So, to wrap up,', 'Let me sum up.', 'So, the bottom line is'] },
+    { re: /\butiliz(e|es|ed|ing)\b/gi, tip: '어려운 단어보다 쉬운 단어가 귀에 더 잘 들어와요.', sugs: ['use'] },
+    { re: /\bpurchas(e|es|ed|ing)\b/gi, tip: '말할 때는 더 쉬운 동사가 자연스러워요.', sugs: ['buy'] },
+    { re: /\bobtain(s|ed|ing)?\b/gi, tip: '말할 때는 더 쉬운 동사가 자연스러워요.', sugs: ['get'] },
+    { re: /\bnumerous\b/gi, tip: '글말 형용사예요.', sugs: ['a lot of', 'lots of', 'many'] },
+    { re: /\bapproximately\b/gi, tip: '말할 때는 짧은 표현이 자연스러워요.', sugs: ['about', 'around'] },
+    { re: /\bcommenc(e|es|ed|ing)\b/gi, tip: '격식체 동사예요.', sugs: ['start', 'begin'] },
+    { re: /\bassist(s|ed|ing)?\b/gi, tip: '말할 때는 더 쉬운 동사가 자연스러워요.', sugs: ['help'] },
+    { re: /\bindividuals\b/gi, tip: '청중에게는 더 친근한 단어를 써 보세요.', sugs: ['people'] },
+    { re: /\b(regarding|with regard to|in regard to)\b/gi, tip: '글말 전치사구예요.', sugs: ['about'] },
+    { re: /\bprior to\b/gi, tip: '글말 표현이에요.', sugs: ['before'] },
+    { re: /\bsubsequently\b/gi, tip: '글말 부사예요.', sugs: ['later', 'after that'] },
+    { re: /\bdemonstrat(e|es|ed|ing)\b/gi, tip: '말할 때는 더 쉬운 동사가 자연스러워요.', sugs: ['show'] },
+    { re: /\bsufficient\b/gi, tip: '글말 형용사예요.', sugs: ['enough'] },
+    { re: /\bin order to\b/gi, tip: '말할 때는 짧게 줄여도 뜻이 같아요.', sugs: ['to'] },
+    { re: /\bIt is (widely )?(believed|said|known|thought) that\b/gi, tip: '수동태 글말 구조예요. 말할 때는 사람을 주어로 써 보세요.', sugs: ['Many people think', 'We all know', 'People say'] },
+    { re: /\b(the )?aforementioned\b/gi, tip: '말에서는 거의 쓰지 않는 단어예요.', sugs: ['this', 'that', 'the one I mentioned'] },
+    { re: /\be\.g\./gi, tip: '약어는 소리 내어 읽기 어색해요.', sugs: ['for example'] },
+    { re: /\bi\.e\./gi, tip: '약어는 소리 내어 읽기 어색해요.', sugs: ['in other words', 'that is'] },
+    { re: /\betc\./gi, tip: '약어는 소리 내어 읽기 어색해요.', sugs: ['and so on', 'and more'] },
+    { re: /\s&\s/g, tip: '기호는 말로 풀어서 읽어요.', sugs: ['and'] }
+  ];
+
+  // 축약형 추천 (말할 때 더 자연스러움, 강조할 때는 풀어서 말해도 OK)
+  const CONTRACTIONS = {
+    'do not': "don't", 'does not': "doesn't", 'did not': "didn't", 'is not': "isn't", 'are not': "aren't",
+    'was not': "wasn't", 'were not': "weren't", 'have not': "haven't", 'has not': "hasn't",
+    'cannot': "can't", 'can not': "can't", 'could not': "couldn't", 'would not': "wouldn't", 'should not': "shouldn't",
+    'will not': "won't", 'i am': "I'm", 'we are': "we're", 'you are': "you're", 'they are': "they're",
+    'it is': "it's", 'that is': "that's", 'there is': "there's", 'what is': "what's",
+    'i will': "I'll", 'we will': "we'll", 'you will': "you'll", 'i have': "I've", 'we have': "we've", 'let us': "let's"
+  };
+  const CONTRACTION_RE = new RegExp('\\b(' + Object.keys(CONTRACTIONS).sort((a, b) => b.length - a.length).join('|').replace(/ /g, '\\s+') + ')\\b', 'gi');
+
+  // 장르별 말하기 단계(moves)
+  const GENRE_MOVES = {
+    'Persuasive Speech': [
+      { name: '🎣 Hook (관심 끌기)', re: /(\?|\bImagine\b|\bHave you ever\b|\bWhat if\b|\bDid you know\b)/i, firstPart: true,
+        ex: ['Have you ever wondered how much plastic we throw away?', 'Imagine a school where…', 'Did you know that…?'] },
+      { name: '📌 Stance (내 주장 밝히기)', re: /\b(I (strongly |really |truly )?(believe|think)|we should|we must|we need to|I'm convinced|I am convinced)\b/i,
+        ex: ['I strongly believe that…', "Here's why we should…", 'We really need to…'] },
+      { name: '🪜 Signposting (근거 순서 안내)', re: /\b(First|Firstly|Second|Secondly|Another reason|Most importantly|Finally|Last but not least)\b/i,
+        ex: ['First of all,', 'Another reason is that…', 'Most importantly,'] },
+      { name: '🙌 Call to Action (행동 촉구)', re: /\b(Let's|Let us|Join|Why don't we|Together|I'm asking you|Please)\b/i,
+        ex: ["So let's start today!", "I'm asking you to…", 'Together, we can…'] }
+    ],
+    'Informative Presentation': [
+      { name: '🗺️ Preview (발표 내용 미리보기)', re: /\b(Today,? I('ll| will| want to| am going to|'m going to)|I'm going to|I am going to|Let me (tell|explain|show|introduce))\b/i,
+        ex: ["Today, I'll walk you through…", "I'm going to cover three things.", 'Let me explain how…'] },
+      { name: '🪜 Signposting (순서 안내)', re: /\b(First|Next|Then|Finally|Let's move on|Now,? let's|Moving on)\b/i,
+        ex: ["Let's move on to…", "Now, let's look at…", 'Next,'] },
+      { name: '🔎 Explain (예시·쉬운 설명)', re: /\b(For example|For instance|In other words|This means|Basically|such as)\b/i,
+        ex: ['For example,', 'In other words,', 'Basically, this means…'] },
+      { name: '🎁 Wrap-up (요약·마무리)', re: /\b(To sum up|to wrap up|In short|The key (point|takeaway)|That's all|Thank you)\b/i,
+        ex: ['To sum up,', 'So the key takeaway is…', 'Thank you for listening!'] }
+    ],
+    'Book/Movie Review': [
+      { name: '🎬 Introduce (작품 소개)', re: /\b(called|titled|written by|directed by|starring|The (book|movie|film|novel) I)\b/i,
+        ex: ['The movie I want to talk about is…', "It's a book written by…", 'It was directed by…'] },
+      { name: '❤️ Opinion (내 감상)', re: /\b(I (really )?(loved|liked|enjoyed)|What I (loved|liked)|my favorite|I was (so |really )?(moved|impressed|surprised|touched))\b/i,
+        ex: ['What I loved most was…', 'I was really moved when…', 'My favorite part was…'] },
+      { name: '🔎 Reason & Example (근거·장면)', re: /\b(because|especially|the scene where|For example|For instance)\b/i,
+        ex: ['especially the scene where…', "That's because…", 'For example,'] },
+      { name: '⭐ Recommend (추천·평점)', re: /\b(recommend|give it|out of (5|five|10|ten)|stars|must-(see|read)|you'll love|you will love)\b/i,
+        ex: ["I'd give it 4 out of 5 stars.", "If you like …, you'll love this.", "I'd definitely recommend it to…"] }
+    ],
+    'Personal Narrative': [
+      { name: '🎬 Set the Scene (상황 소개)', re: /\b(Let me tell you|One day|Last (year|summer|winter|week|month|semester)|When I was|A few (years|months|weeks|days) ago)\b/i,
+        ex: ['Let me tell you about the time I…', 'A few months ago,', 'When I was in middle school,'] },
+      { name: '🪜 Sequence (사건 순서)', re: /\b(At first|Then|After that|Suddenly|Later|In the end|Finally)\b/i,
+        ex: ['At first,', 'Then suddenly,', 'In the end,'] },
+      { name: '💓 Feelings (감정 표현)', re: /\b(I felt|I was (so |really |very )?(nervous|scared|happy|excited|surprised|proud|embarrassed|worried)|I couldn't believe)\b/i,
+        ex: ['I was so nervous that…', "I couldn't believe it!", 'I felt really proud.'] },
+      { name: '💡 Reflection (깨달음)', re: /\b(I learned|taught me|Looking back|Since then|I realized|Now I)\b/i,
+        ex: ['Looking back, I realized…', 'That experience taught me…', 'Since then, I…'] }
+    ]
+  };
+
+  const LT_CATEGORY_KO = {
+    TYPOS: '✏️ 철자', GRAMMAR: '📐 문법', PUNCTUATION: '🔤 문장부호', CASING: '🔠 대소문자',
+    CONFUSED_WORDS: '🔀 헷갈리는 단어', COLLOCATIONS: '🧩 어울리는 단어 짝', TYPOGRAPHY: '🔤 표기',
+    REDUNDANCY: '♻️ 불필요한 반복', STYLE: '🎨 표현', SEMANTICS: '🧠 의미', MISC: '🔍 기타'
+  };
+
+  let lastCheckedText = null;
+  let grammarIssues = [];
+  let styleIssues = [];
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function selectInScript(offset, length) {
+    const ta = document.getElementById('scriptInput');
+    if (ta.value !== lastCheckedText) return; // 내용이 바뀌었으면 위치가 달라졌을 수 있음
+    ta.focus();
+    ta.setSelectionRange(offset, offset + length);
+    ta.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function findStyleIssues(text) {
+    const out = [];
+    SPOKEN_RULES.forEach(rule => {
+      rule.re.lastIndex = 0;
+      let m;
+      while ((m = rule.re.exec(text)) !== null) {
+        out.push({ offset: m.index, length: m[0].length, word: m[0], tag: '🗣️ 말하기 표현', msg: rule.tip, sugs: rule.sugs });
+      }
+    });
+    CONTRACTION_RE.lastIndex = 0;
+    let m;
+    while ((m = CONTRACTION_RE.exec(text)) !== null) {
+      const key = m[0].toLowerCase().replace(/\s+/g, ' ');
+      let sug = CONTRACTIONS[key];
+      if (!sug) continue;
+      if (m[0][0] === m[0][0].toUpperCase() && sug[0] !== 'I') sug = sug[0].toUpperCase() + sug.slice(1);
+      out.push({ offset: m.index, length: m[0].length, word: m[0], tag: '💬 축약형',
+        msg: '말할 때는 축약형이 더 자연스러워요. (특별히 강조하고 싶을 때는 풀어서 말해도 좋아요.)', sugs: [sug] });
+    }
+    // 너무 긴 문장 (한 호흡에 말하기 어려움)
+    const sentRe = /[^.!?]+[.!?]*/g;
+    while ((m = sentRe.exec(text)) !== null) {
+      const raw = m[0];
+      const words = raw.trim().split(/\s+/).filter(Boolean).length;
+      if (words > 25) {
+        const lead = raw.length - raw.trimStart().length;
+        out.push({ offset: m.index + lead, length: raw.trim().length, word: raw.trim().split(/\s+/).slice(0, 6).join(' ') + ' …',
+          tag: '🫁 긴 문장', msg: `이 문장은 ${words}단어예요. 한 호흡에 말하기 어려우니 두 문장으로 나누거나, 끊어 읽을 곳에 / 표시를 해 보세요.`, sugs: [] });
+      }
+    }
+    // 겹치는 표시 정리 (긴 문장 표시는 미리보기 강조에서 제외)
+    out.sort((a, b) => a.offset - b.offset);
+    return out;
+  }
+
+  function renderGenre(text) {
+    const genre = document.getElementById('genreSelect').value;
+    const moves = GENRE_MOVES[genre] || [];
+    document.getElementById('genreLabel').textContent = `${genre}에 필요한 말하기 단계`;
+    const firstPart = text.split(/(?<=[.!?])\s+/).slice(0, 2).join(' ');
+    const html = moves.map(mv => {
+      const target = mv.firstPart ? firstPart : text;
+      const hit = target.match(mv.re);
+      if (hit) {
+        return `<div class="move found"><strong>✅ ${mv.name}</strong><span class="ex">찾았어요: “${escapeHtml(hit[0])}”</span></div>`;
+      }
+      return `<div class="move missing"><strong>💡 ${mv.name}</strong><span class="ex">이런 표현을 넣어 보면 어때요?</span>
+        <div class="sugs" style="display:flex; gap:0.35rem; flex-wrap:wrap; margin-top:0.35rem;">${mv.ex.map(e => `<span class="chip">${escapeHtml(e)}</span>`).join('')}</div></div>`;
+    }).join('');
+    // 청중 참여 체크
+    const hasYou = /\b(you|your|we|our|us)\b/i.test(text);
+    const hasQ = /\?/.test(text);
+    const audience = (hasYou && hasQ)
+      ? `<div class="move found"><strong>✅ 👥 청중과 소통</strong><span class="ex">청중을 부르는 말과 질문이 있어요.</span></div>`
+      : `<div class="move missing"><strong>💡 👥 청중과 소통</strong><span class="ex">${!hasQ ? '청중에게 던지는 질문이 없어요. ' : ''}${!hasYou ? 'you / we 같은 말로 청중을 불러 보세요.' : ''}</span>
+        <div class="sugs" style="display:flex; gap:0.35rem; flex-wrap:wrap; margin-top:0.35rem;"><span class="chip">How about you?</span><span class="chip">Raise your hand if…</span><span class="chip">Think about it.</span></div></div>`;
+    document.getElementById('genreList').innerHTML = html + audience;
+  }
+
+  function issueCard(it, kind, idx) {
+    const showHint = kind === 'style' || GUIDE_CONFIG.showAnswerButton;
+    let sugHtml = '';
+    if (it.sugs && it.sugs.length) {
+      const chips = it.sugs.slice(0, 3).map(s => `<span class="chip">${escapeHtml(s)}</span>`).join('');
+      if (kind === 'style') sugHtml = `<div class="sugs">👉 ${chips}</div>`;
+      else if (showHint) sugHtml = `<button class="hint-btn" onclick="event.stopPropagation(); revealHint(this, ${idx})">🔑 그래도 모르겠으면 힌트 보기</button>`;
+    }
+    return `<div class="issue ${kind}" onclick="selectInScript(${it.offset}, ${it.length})">
+      <span class="tag">${it.tag}</span>
+      <div class="quote">“${escapeHtml(it.word)}”</div>
+      <div class="msg">${escapeHtml(it.msg)}</div>
+      ${sugHtml}
+    </div>`;
+  }
+
+  function revealHint(btn, idx) {
+    const it = grammarIssues[idx];
+    if (!it) return;
+    const div = document.createElement('div');
+    div.className = 'sugs';
+    div.innerHTML = '🔑 ' + it.sugs.slice(0, 3).map(s => `<span class="chip">${escapeHtml(s)}</span>`).join('');
+    btn.replaceWith(div);
+  }
+
+  function renderPreview(text) {
+    const marks = [
+      ...grammarIssues.map(g => ({ ...g, cls: 'g-err' })),
+      ...styleIssues.filter(s => s.tag !== '🫁 긴 문장').map(s => ({ ...s, cls: 's-tip' }))
+    ].sort((a, b) => a.offset - b.offset || (a.cls === 'g-err' ? -1 : 1));
+    let html = '', pos = 0;
+    marks.forEach(mk => {
+      if (mk.offset < pos) return; // 겹치면 앞의 표시를 우선
+      html += escapeHtml(text.slice(pos, mk.offset));
+      html += `<mark class="${mk.cls}" title="${escapeHtml(mk.msg)}" onclick="selectInScript(${mk.offset}, ${mk.length})">${escapeHtml(text.slice(mk.offset, mk.offset + mk.length))}</mark>`;
+      pos = mk.offset + mk.length;
+    });
+    html += escapeHtml(text.slice(pos));
+    document.getElementById('previewBox').innerHTML = html || '<span class="empty">스크립트가 비어 있어요.</span>';
+  }
+
+  async function checkGrammar(text) {
+    const body = new URLSearchParams({ text, language: GUIDE_CONFIG.language });
+    const res = await fetch(GUIDE_CONFIG.languageToolUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body
+    });
+    if (res.status === 429) throw new Error('RATE');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const ignore = GUIDE_CONFIG.ignoreWords.map(w => w.toLowerCase());
+    return (data.matches || [])
+      .filter(m => {
+        const word = text.substr(m.offset, m.length);
+        return !(m.rule && m.rule.issueType === 'misspelling' && ignore.includes(word.toLowerCase()));
+      })
+      .map(m => {
+        const cat = (m.rule && m.rule.category && m.rule.category.id) || 'MISC';
+        return {
+          offset: m.offset, length: m.length,
+          word: text.substr(m.offset, m.length),
+          tag: LT_CATEGORY_KO[cat] || LT_CATEGORY_KO.MISC,
+          msg: m.message,
+          sugs: (m.replacements || []).map(r => r.value)
+        };
+      });
+  }
+
+  async function runScriptCheck() {
+    const text = document.getElementById('scriptInput').value;
+    const btn = document.getElementById('checkBtn');
+    lastCheckedText = text;
+    document.getElementById('staleBanner').style.display = 'none';
+
+    // 1) 말하기 표현 + 장르 구성 (즉시, 브라우저 안에서)
+    styleIssues = findStyleIssues(text);
+    document.getElementById('styleList').innerHTML = styleIssues.length
+      ? styleIssues.map((it, i) => issueCard(it, 'style', i)).join('')
+      : '<div class="ok-box">🎉 글말 느낌이 강한 표현은 찾지 못했어요. 소리 내어 읽으며 한 번 더 확인해 보세요!</div>';
+    renderGenre(text);
+
+    // 2) 어법 체크 (LanguageTool)
+    grammarIssues = [];
+    renderPreview(text);
+    if (!text.trim()) { document.getElementById('grammarList').innerHTML = '<div class="guide-note">스크립트가 비어 있어요.</div>'; return; }
+    btn.disabled = true; btn.textContent = '⏳ 어법 검사 중…';
+    document.getElementById('grammarList').innerHTML = '<div class="guide-note">⏳ 문장을 살펴보는 중이에요…</div>';
+    try {
+      grammarIssues = await checkGrammar(text);
+      if (document.getElementById('scriptInput').value !== lastCheckedText) return;
+      document.getElementById('grammarList').innerHTML = grammarIssues.length
+        ? `<div class="guide-note" style="margin-bottom:0.5rem;">찾은 곳: ${grammarIssues.length}군데 · 카드를 누르면 입력칸에서 위치가 선택돼요.</div>` + grammarIssues.map((it, i) => issueCard(it, 'grammar', i)).join('')
+        : '<div class="ok-box">🎉 어법 검사기가 찾은 오류가 없어요! (검사기가 모든 오류를 찾는 것은 아니니 한 번 더 읽어 보세요.)</div>';
+      renderPreview(text);
+    } catch (e) {
+      const why = e.message === 'RATE'
+        ? '지금 검사 요청이 너무 많아요(같은 학교 와이파이에서 1분에 약 20번까지). 1분 뒤에 다시 눌러 주세요.'
+        : '문법 검사 서버에 연결하지 못했어요. 학교망에서 차단되었거나 인터넷 연결이 불안정할 수 있어요. 잠시 후 다시 시도해 주세요.';
+      document.getElementById('grammarList').innerHTML = `<div class="err-box">⚠️ ${why}<br><small>말하기 표현·장르 점검은 그대로 볼 수 있어요.</small></div>`;
+    } finally {
+      btn.textContent = '🔍 다시 점검하기';
+      setTimeout(() => { btn.disabled = false; }, 3000);
+    }
+  }
+
+  // 스크립트 수정 시 "다시 점검" 안내, 장르 변경 시 장르 카드 갱신
+  document.getElementById('scriptInput').addEventListener('input', () => {
+    if (lastCheckedText !== null) {
+      document.getElementById('staleBanner').style.display =
+        document.getElementById('scriptInput').value !== lastCheckedText ? 'block' : 'none';
+    }
+  });
+  document.getElementById('genreSelect').addEventListener('change', () => {
+    if (lastCheckedText !== null) renderGenre(document.getElementById('scriptInput').value);
+  });
 
   checkScript();
   renderChart();
