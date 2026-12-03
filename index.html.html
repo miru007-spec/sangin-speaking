@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✨ 상인고 English Speaking Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --primary: #6366F1;
+      --secondary: #EC4899;
+      --accent: #F59E0B;
+      --mint: #10B981;
+      --sky: #0EA5E9;
+      --danger: #EF4444;
+      --bg-grad: linear-gradient(135deg, #EEF2FF 0%, #FDF2F8 50%, #ECFDF5 100%);
+      --card: rgba(255, 255, 255, 0.92);
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #E2E8F0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans KR', sans-serif; }
+    body { background: var(--bg-grad); color: var(--text); min-height: 100vh; padding-bottom: 3rem; }
+
+    /* Header */
+    header {
+      background: linear-gradient(90deg, #4F46E5 0%, #7C3AED 50%, #EC4899 100%);
+      color: white; padding: 1.1rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 8px 25px rgba(99, 102, 241, 0.25);
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .logo-icon {
+      width: 48px; height: 48px; background: white; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15); transform: rotate(-4deg);
+    }
+    .brand h1 { font-family: 'Fredoka', sans-serif; font-size: 1.55rem; letter-spacing: 0.5px; }
+    .brand span { font-size: 0.85rem; color: #FDE68A; font-weight: 600; }
+
+    .google-btn {
+      background: white; color: var(--text); border: none; padding: 0.65rem 1.25rem;
+      border-radius: 999px; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+      display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      transition: 0.2s;
+    }
+    .google-btn:hover { transform: translateY(-2px) scale(1.02); }
+
+    /* Welcome Banner */
+    .hero-banner {
+      max-width: 1240px; margin: 1.5rem auto 0; padding: 0 1.5rem;
+    }
+    .banner-inner {
+      background: linear-gradient(120deg, #FFFBEB 0%, #FEF3C7 100%);
+      border: 2px solid #FDE68A; border-radius: 20px; padding: 1rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.12);
+    }
+    .banner-text h2 { font-size: 1.05rem; color: #92400E; margin-bottom: 0.2rem; }
+    .banner-text p { font-size: 0.86rem; color: #B45309; }
+
+    /* Main Grid */
+    .container {
+      max-width: 1240px; margin: 1.5rem auto; padding: 0 1.5rem;
+      display: grid; grid-template-columns: 1fr 1.25fr; gap: 1.5rem;
+    }
+    .card {
+      background: var(--card); backdrop-filter: blur(10px);
+      border-radius: 24px; padding: 1.5rem;
+      box-shadow: 0 10px 30px rgba(99, 102, 241, 0.08);
+      border: 2px solid white;
+    }
+    .card-title {
+      font-size: 1.1rem; font-weight: 800; color: #312E81;
+      margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between;
+    }
+    .badge {
+      font-size: 0.78rem; padding: 0.3rem 0.8rem; border-radius: 999px;
+      background: linear-gradient(90deg, #E0E7FF, #FCE7F3); color: #4F46E5; font-weight: 700;
+    }
+
+    /* Form */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; margin-bottom: 1rem; }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: #475569; margin-bottom: 0.35rem; }
+    input, select, textarea {
+      width: 100%; padding: 0.7rem 0.9rem; border: 2px solid #E2E8F0;
+      border-radius: 14px; font-size: 0.9rem; outline: none; transition: 0.2s; background: white;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(99,102,241,0.15); }
+    textarea { resize: vertical; min-height: 125px; line-height: 1.6; }
+
+    .upload-zone {
+      border: 2px dashed #A5B4FC; border-radius: 16px; padding: 0.9rem; text-align: center;
+      margin-bottom: 0.9rem; cursor: pointer; background: #EEF2FF; font-size: 0.86rem;
+      color: #4338CA; font-weight: 600; transition: 0.2s;
+    }
+    .upload-zone:hover { background: #E0E7FF; border-color: var(--primary); transform: scale(1.01); }
+
+    .status-bar { display: flex; gap: 0.6rem; margin-top: 0.7rem; flex-wrap: wrap; }
+    .pill {
+      font-size: 0.82rem; font-weight: 700; padding: 0.45rem 0.9rem; border-radius: 12px;
+      background: #F1F5F9; color: var(--muted);
+    }
+    .pill.ok { background: #D1FAE5; color: #065F46; }
+    .pill.warn { background: #FEF3C7; color: #92400E; }
+    .pill.over { background: #FEE2E2; color: #991B1B; }
+
+    /* Camera Studio & Non-Verbal HUD Overlay */
+    .video-wrapper {
+      position: relative; background: #0F172A; border-radius: 20px; overflow: hidden;
+      aspect-ratio: 16/10; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.2); border: 3px solid #E0E7FF;
+    }
+    video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+
+    /* Posture Guide Silhouette */
+    .posture-guide {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0.28;
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+
+    /* Top HUD: Eye Contact Target + Timer */
+    .hud-top {
+      position: absolute; top: 12px; left: 14px; right: 14px;
+      display: flex; justify-content: space-between; align-items: center; pointer-events: none;
+    }
+    .eye-target {
+      background: rgba(99, 102, 241, 0.88); color: white; padding: 0.4rem 0.9rem;
+      border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      display: flex; align-items: center; gap: 6px;
+      box-shadow: 0 0 15px rgba(99, 102, 241, 0.7);
+      animation: pulseEye 2s infinite;
+    }
+    @keyframes pulseEye {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    .timer-badge {
+      background: rgba(15, 23, 42, 0.8); color: #FDE047; padding: 0.4rem 0.95rem;
+      border-radius: 999px; font-weight: 800; font-size: 0.95rem; font-variant-numeric: tabular-nums;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Bottom HUD: Real-time Non-Verbal Live Dashboard */
+    .hud-bottom {
+      position: absolute; bottom: 12px; left: 12px; right: 12px;
+      background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 16px;
+      padding: 0.7rem 0.9rem; color: white;
+      display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 0.8rem;
+      pointer-events: none;
+    }
+    .hud-item { display: flex; flex-direction: column; gap: 4px; }
+    .hud-label { font-size: 0.72rem; color: #CBD5E1; font-weight: 600; display: flex; justify-content: space-between; }
+    .hud-val { font-size: 0.82rem; font-weight: 700; color: #FFFFFF; }
+    .vol-meter { width: 100%; height: 8px; background: rgba(255,255,255,0.2); border-radius: 999px; overflow: hidden; }
+    .vol-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #34D399, #FBBF24, #F43F5E); transition: width 0.08s; }
+
+    /* Buttons */
+    .controls { display: flex; gap: 0.75rem; margin-top: 1rem; }
+    .btn {
+      flex: 1; padding: 0.8rem; border: none; border-radius: 14px; font-weight: 700;
+      cursor: pointer; font-size: 0.9rem; transition: 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-cam { background: #E0F2FE; color: #0369A1; }
+    .btn-primary { background: linear-gradient(90deg, #4F46E5, #EC4899); color: white; box-shadow: 0 6px 16px rgba(99,102,241,0.3); }
+    .btn-danger { background: linear-gradient(90deg, #EF4444, #F97316); color: white; }
+    .btn-print { background: #F1F5F9; color: #334155; }
+
+    /* Feedback & Chart */
+    .full-width { grid-column: 1 / -1; }
+    .feedback-grid { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 1.2rem; margin-top: 1rem; }
+    .metric-box { background: #F8FAFC; padding: 1.1rem; border-radius: 18px; border: 2px solid #EEF2FF; }
+    .metric-row { display: flex; justify-content: space-between; align-items: center; margin: 0.6rem 0; font-size: 0.88rem; font-weight: 600; }
+    .bar-bg { width: 42%; height: 10px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+    .bar-val { height: 100%; border-radius: 999px; }
+
+    .scaffold-box {
+      background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
+      border: 2px solid #FDE68A; border-radius: 18px; padding: 1.1rem; font-size: 0.88rem;
+    }
+    .scaffold-box h4 { color: #92400E; margin-bottom: 0.6rem; font-size: 0.95rem; }
+    .scaffold-box ul { padding-left: 1.2rem; color: #78350F; }
+    .scaffold-box li { margin-bottom: 0.5rem; }
+
+    @media (max-width: 900px) {
+      .container, .feedback-grid, .hud-bottom { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo-icon">🎤</div>
+    <div>
+      <h1>Sangin English Speaking Studio</h1>
+      <span>✨ 상인고등학교 영어과 말하기 수행평가 AI 코치</span>
+    </div>
+  </div>
+  <button class="google-btn" id="loginBtn" onclick="mockGoogleLogin()">
+    <span>🌈</span> Google 계정으로 시작하기
+  </button>
+</header>
+
+<!-- 귀여운 학생 친화 배너 -->
+<div class="hero-banner">
+  <div class="banner-inner">
+    <div class="banner-text">
+      <h2>👋 안녕, 상인고 스피커! 오늘도 자신감 있게 영어로 말해볼까?</h2>
+      <p>카메라 화면 위 <strong>실시간 시선·성량·속도 가이드</strong>를 보면서 연습하면 수행평가 만점은 식은 죽 먹기! 🏆</p>
+    </div>
+    <!-- 간단한 인라인 SVG 일러스트 -->
+    <svg width="70" height="54" viewBox="0 0 80 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="6" y="8" width="44" height="32" rx="10" fill="#6366F1"/>
+      <path d="M18 40L12 50L26 40H18Z" fill="#6366F1"/>
+      <text x="15" y="29" fill="white" font-size="14" font-weight="bold" font-family="Fredoka">Hi! ✨</text>
+      <circle cx="62" cy="36" r="14" fill="#EC4899"/>
+      <text x="54" y="42" font-size="15">🎙️</text>
+    </svg>
+  </div>
+</div>
+
+<main class="container">
+  <!-- 1. 평가 조건 & 스크립트 -->
+  <section class="card">
+    <div class="card-title">
+      📝 1. 주제 · 목표 · 스크립트 설정
+      <span class="badge">Step 1</span>
+    </div>
+
+    <div class="form-grid">
+      <div>
+        <label>🎯 발표 주제 (Topic)</label>
+        <input type="text" id="topicInput" value="Sustainable School Life 🌱" />
+      </div>
+      <div>
+        <label>📚 장르 (Text Type)</label>
+        <select id="genreSelect">
+          <option value="Persuasive Speech">📢 설득적 연설 (Persuasive)</option>
+          <option value="Informative Presentation">💡 정보 전달 발표 (Informative)</option>
+          <option value="Book/Movie Review">🎬 책/영화 리뷰 (Review)</option>
+          <option value="Personal Narrative">📖 나의 경험담 (Narrative)</option>
+        </select>
+      </div>
+      <div>
+        <label>🔢 목표 문장 수 (문장)</label>
+        <input type="number" id="targetSentences" value="6" min="1" oninput="checkScript()" />
+      </div>
+      <div>
+        <label>⏱️ 목표 시간 (초)</label>
+        <input type="number" id="targetSeconds" value="60" min="10" step="10" oninput="updateTimerStatus()" />
+      </div>
+    </div>
+
+    <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
+      📸 클릭해서 <strong>스크립트 문서(.txt)</strong> 또는 <strong>필기 사진(.jpg/.png)</strong> 올리기!
+      <input type="file" id="fileInput" accept=".txt,image/*" hidden onchange="handleFileUpload(event)" />
+    </div>
+
+    <label>✍️ 내 영어 스크립트 (직접 고칠 수 있어요)</label>
+    <textarea id="scriptInput" oninput="checkScript()">Good morning, everyone. Today, I want to talk about how we can make Sangin High School more eco-friendly. First, we use too many disposable cups every day. If we bring our own tumblers, we can reduce plastic waste significantly. Second, turning off classroom lights during lunch saves a lot of energy. Let's start with small actions today!</textarea>
+
+    <div class="status-bar">
+      <div class="pill ok" id="sentenceStatus">✅ 문장 수: 6 / 6문장 (목표 달성!)</div>
+      <div class="pill" id="timeStatus">⏱️ 시간: 0초 / 60초 (대기 중)</div>
+    </div>
+  </section>
+
+  <!-- 2. 웹캠 셀프 모니터링 & 비언어적 HUD -->
+  <section class="card">
+    <div class="card-title">
+      🎥 2. 실시간 셀프 모니터링 스튜디오
+      <span class="badge">Live HUD 👀</span>
+    </div>
+
+    <div class="video-wrapper">
+      <video id="webcam" autoplay muted playsinline></video>
+
+      <!-- 자세/구도 가이드라인 -->
+      <div class="posture-guide">
+        <svg width="220" height="190" viewBox="0 0 220 190" fill="none">
+          <circle cx="110" cy="65" r="38" stroke="white" stroke-width="2" stroke-dasharray="6 6"/>
+          <path d="M40 190C40 140 70 115 110 115C150 115 180 140 180 190" stroke="white" stroke-width="2" stroke-dasharray="6 6"/>
+        </svg>
+      </div>
+
+      <!-- 상단 오버레이: 시선 타겟 & 타이머 -->
+      <div class="hud-top">
+        <div class="timer-badge" id="timerDisplay">⏱️ 00:00</div>
+        <div class="eye-target">👀 여기(카메라 렌즈)를 보세요!</div>
+        <div style="width:70px;"></div>
+      </div>
+
+      <!-- 하단 오버레이: 비언어적 요소 3종 실시간 표시 -->
+      <div class="hud-bottom">
+        <div class="hud-item">
+          <div class="hud-label"><span>🔊 목소리 크기</span><span id="volText">대기 중</span></div>
+          <div class="vol-meter"><div class="vol-fill" id="volFill"></div></div>
+        </div>
+        <div class="hud-item">
+          <div class="hud-label"><span>👀 시선 / 눈맞춤</span></div>
+          <div class="hud-val" id="gazeHud">✨ 카메라 응시 준비</div>
+        </div>
+        <div class="hud-item">
+          <div class="hud-label"><span>⚡ 권장 발화 속도</span></div>
+          <div class="hud-val" id="paceHud">🐢 110 WPM (적정)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-cam" onclick="initCamera()">📷 카메라·마이크 켜기</button>
+      <button class="btn btn-primary" id="recordBtn" onclick="toggleRecording()">🎙️ 스피킹 시작!</button>
+      <button class="btn btn-print" onclick="window.print()">🖨️ 보고서 출력</button>
+    </div>
+  </section>
+
+  <!-- 3. AI 피드백 리포트 & n회차 누적 그래프 -->
+  <section class="card full-width">
+    <div class="card-title">
+      📊 3. AI 피드백 리포트 & 나의 성장 그래프
+      <span class="badge" id="sessionCountBadge">🔥 누적 2회차 도전 중</span>
+    </div>
+
+    <div class="feedback-grid">
+      <!-- 언어적 요소 -->
+      <div class="metric-box">
+        <h4 style="color:#4F46E5; margin-bottom:0.8rem;">🗣️ 언어적 요소 (Verbal)</h4>
+        <div class="metric-row"><span>🎵 인토네이션</span><div class="bar-bg"><div class="bar-val" style="width:82%; background:#6366F1;"></div></div><strong>82점</strong></div>
+        <div class="metric-row"><span>💥 강세 (Stress)</span><div class="bar-bg"><div class="bar-val" style="width:76%; background:#8B5CF6;"></div></div><strong>76점</strong></div>
+        <div class="metric-row"><span>👄 발음 정확도</span><div class="bar-bg"><div class="bar-val" style="width:88%; background:#EC4899;"></div></div><strong>88점</strong></div>
+        <div class="metric-row"><span>🚀 메시지 전달력</span><div class="bar-bg"><div class="bar-val" style="width:85%; background:#0EA5E9;"></div></div><strong>85점</strong></div>
+      </div>
+
+      <!-- 비언어적 요소 -->
+      <div class="metric-box">
+        <h4 style="color:#EC4899; margin-bottom:0.8rem;">👀 비언어적 요소 (Non-Verbal)</h4>
+        <div class="metric-row"><span>👀 눈맞춤 / 시선</span><div class="bar-bg"><div class="bar-val" style="width:74%; background:#F59E0B;"></div></div><strong>74점</strong></div>
+        <div class="metric-row"><span>🔊 목소리 크기</span><div class="bar-bg"><div class="bar-val" style="width:86%; background:#10B981;"></div></div><strong>86점</strong></div>
+        <div class="metric-row"><span>⚡ 발화 속도</span><div class="bar-bg"><div class="bar-val" style="width:80%; background:#06B6D4;"></div></div><strong>80점</strong></div>
+        <p style="font-size:0.8rem; color:var(--muted); margin-top:0.8rem;">
+          💡 <strong>Tip:</strong> 문장이 끝날 때마다 카메라 렌즈를 2초씩 바라보면 전달력이 훨씬 높아져요!
+        </p>
+      </div>
+
+      <!-- 스캐폴딩 가이드 (정답 미제공 원칙) -->
+      <div class="scaffold-box">
+        <h4>🧩 스스로 찾아 고치는 AI 코치 힌트 (정답은 비밀!)</h4>
+        <ul>
+          <li><strong>📢 설득문 포인트:</strong> 두 번째 근거 뒤에 청중이 고개를 끄덕일 만한 <em>질문형 문장</em>을 하나 추가해 보면 어떨까요?</li>
+          <li><strong>✨ 어휘 레벨업:</strong> 3번째 문장의 <code>too many</code> 대신 심각성을 더 잘 살려주는 형용사를 찾아 바꿔보세요!</li>
+          <li><strong>🎵 강세 체크:</strong> <code>significantly</code>에서 어느 부분에 힘을 주어 읽어야 강조가 될지 소리 내어 확인해 보세요.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top:1.5rem; height:230px;">
+      <canvas id="progressChart"></canvas>
+    </div>
+  </section>
+</main>
+
+<script>
+  let isRecording = false, seconds = 0, timerInterval = null, gazeInterval = null;
+  let sessions = [
+    { round: '1회차 🌱', verbal: 74, nonVerbal: 68 },
+    { round: '2회차 🌿', verbal: 83, nonVerbal: 80 }
+  ];
+
+  function mockGoogleLogin() {
+    const btn = document.getElementById('loginBtn');
+    btn.innerHTML = '🎓 상인고 김상인 (로그인 완료!)';
+    btn.style.background = '#D1FAE5';
+    btn.style.color = '#065F46';
+  }
+
+  function checkScript() {
+    const text = document.getElementById('scriptInput').value.trim();
+    const target = parseInt(document.getElementById('targetSentences').value) || 1;
+    const count = text ? text.split(/[.!?]+/).filter(s => s.trim().length > 0).length : 0;
+    const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
+    const targetSec = parseInt(document.getElementById('targetSeconds').value) || 60;
+    const wpm = Math.round((words / targetSec) * 60);
+
+    // 문장 수 알림
+    const el = document.getElementById('sentenceStatus');
+    if (count < target) {
+      el.className = 'pill warn';
+      el.textContent = `⚠️ 문장 수: ${count} / ${target}문장 (${target - count}문장 부족해요!)`;
+    } else if (count > target) {
+      el.className = 'pill over';
+      el.textContent = `🚨 문장 수: ${count} / ${target}문장 (${count - target}문장 초과했어요!)`;
+    } else {
+      el.className = 'pill ok';
+      el.textContent = `✅ 문장 수: ${count} / ${target}문장 (목표 딱 맞음!)`;
+    }
+
+    // 화면 위 발화 속도(WPM) HUD 업데이트
+    const paceEl = document.getElementById('paceHud');
+    if (wpm < 95) paceEl.textContent = `🐢 ${wpm} WPM (조금 여유로워요)`;
+    else if (wpm > 145) paceEl.textContent = `🐇 ${wpm} WPM (조금 빨라요!)`;
+    else paceEl.textContent = `⚡ ${wpm} WPM (딱 좋은 속도!)`;
+  }
+
+  function updateTimerStatus() {
+    const target = parseInt(document.getElementById('targetSeconds').value) || 60;
+    const el = document.getElementById('timeStatus');
+    if (seconds === 0) {
+      el.className = 'pill';
+      el.textContent = `⏱️ 시간: 0초 / ${target}초 (대기 중)`;
+    } else if (seconds < target * 0.85) {
+      el.className = 'pill warn';
+      el.textContent = `⏳ 시간: ${seconds}초 / ${target}초 (시간 부족)`;
+    } else if (seconds > target) {
+      el.className = 'pill over';
+      el.textContent = `🚨 시간: ${seconds}초 / ${target}초 (${seconds - target}초 초과!)`;
+    } else {
+      el.className = 'pill ok';
+      el.textContent = `🎉 시간: ${seconds}초 / ${target}초 (적정 시간!)`;
+    }
+    checkScript();
+  }
+
+  function handleFileUpload(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    if (file.type === 'text/plain') {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        document.getElementById('scriptInput').value = ev.target.result;
+        checkScript();
+      };
+      reader.readAsText(file);
+    } else if (file.type.startsWith('image/')) {
+      alert('📸 사진 업로드 완료! (실제 배포 시 Gemini Vision API가 사진 속 필기를 영문 텍스트로 자동 변환합니다.)');
+    }
+  }
+
+  async function initCamera() {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+      document.getElementById('webcam').srcObject = stream;
+
+      const audioCtx = new AudioContext();
+      const source = audioCtx.createMediaStreamSource(stream);
+      const analyser = audioCtx.createAnalyser();
+      source.connect(analyser);
+      const data = new Uint8Array(analyser.frequencyBinCount);
+
+      function updateVolume() {
+        analyser.getByteFrequencyData(data);
+        const avg = data.reduce((a, b) => a + b, 0) / data.length;
+        const pct = Math.min(100, Math.round(avg * 2.5));
+        document.getElementById('volFill').style.width = pct + '%';
+
+        const volText = document.getElementById('volText');
+        if (pct < 15) volText.textContent = '🤫 조금 더 크게!';
+        else if (pct < 65) volText.textContent = '👍 딱 좋아요!';
+        else volText.textContent = '🔥 아주 우렁차요!';
+
+        requestAnimationFrame(updateVolume);
+      }
+      updateVolume();
+    } catch (err) {
+      alert('카메라와 마이크 권한을 허용해 주세요! 😊');
+    }
+  }
+
+  function toggleRecording() {
+    const btn = document.getElementById('recordBtn');
+    const gazeEl = document.getElementById('gazeHud');
+
+    if (!isRecording) {
+      isRecording = true;
+      seconds = 0;
+      btn.className = 'btn btn-danger';
+      btn.textContent = '⏹️ 스피킹 종료 & 분석하기';
+
+      timerInterval = setInterval(() => {
+        seconds++;
+        const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+        const s = String(seconds % 60).padStart(2, '0');
+        document.getElementById('timerDisplay').textContent = `🔴 ${m}:${s}`;
+        updateTimerStatus();
+      }, 1000);
+
+      // 시선 피드백 시뮬레이션 (실제 배포 시 MediaPipe FaceMesh 연동)
+      const gazeStates = ['✨ 눈맞춤 완벽해요!', '👍 시선 고정 좋아요!', '👀 카메라를 잠깐 봐주세요!'];
+      gazeInterval = setInterval(() => {
+        gazeEl.textContent = gazeStates[Math.floor(Math.random() * gazeStates.length)];
+      }, 3000);
+    } else {
+      isRecording = false;
+      clearInterval(timerInterval);
+      clearInterval(gazeInterval);
+      btn.className = 'btn btn-primary';
+      btn.textContent = '🎙️ 다시 도전하기!';
+      gazeEl.textContent = '✅ 분석 완료!';
+
+      const nextRound = sessions.length + 1;
+      const newVerbal = Math.min(99, 82 + Math.floor(Math.random() * 14));
+      const newNonVerbal = Math.min(99, 78 + Math.floor(Math.random() * 16));
+      sessions.push({ round: `${nextRound}회차 🚀`, verbal: newVerbal, nonVerbal: newNonVerbal });
+      document.getElementById('sessionCountBadge').textContent = `🔥 누적 ${nextRound}회차 도전 중`;
+      renderChart();
+    }
+  }
+
+  let chartInstance = null;
+  function renderChart() {
+    const ctx = document.getElementById('progressChart').getContext('2d');
+    if (chartInstance) chartInstance.destroy();
+    chartInstance = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: sessions.map(s => s.round),
+        datasets: [
+          {
+            label: '🗣️ 언어적 요소 (Verbal)',
+            data: sessions.map(s => s.verbal),
+            borderColor: '#6366F1', backgroundColor: 'rgba(99,102,241,0.15)',
+            borderWidth: 3, pointRadius: 5, tension: 0.35, fill: true
+          },
+          {
+            label: '👀 비언어적 요소 (Non-Verbal)',
+            data: sessions.map(s => s.nonVerbal),
+            borderColor: '#EC4899', backgroundColor: 'rgba(236,72,153,0.12)',
+            borderWidth: 3, pointRadius: 5, tension: 0.35, fill: true
+          }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        scales: { y: { min: 50, max: 100 } }
+      }
+    });
+  }
+
+  checkScript();
+  renderChart();
+</script>
+</body>
+</html>
